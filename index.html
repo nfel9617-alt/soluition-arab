@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحل النموذجي - أدب عربي - منصة نوفل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a; 
+            --secondary: #2563eb;
+            --accent: #10b981; /* أخضر دلالة على الحل والتصحيح */
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --points-color: #ef4444; /* أحمر للتنقيط */
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--surface);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.1);
+            border-top: 15px solid var(--accent);
+        }
+
+        /* شريط الأدوات */
+        .tools-bar {
+            position: sticky;
+            top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            z-index: 100;
+        }
+
+        .btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+            font-size: 1.1em;
+        }
+
+        .btn:hover { background-color: var(--primary); }
+        .btn-green { background-color: var(--accent); }
+        .btn-green:hover { background-color: #059669; }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        header h1 { color: var(--primary); font-size: 2.2em; margin: 0; font-weight: 900;}
+        header .badge-top {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+            border: 1px solid #bbf7d0;
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-size: 1.6em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f1f5f9;
+            padding: 10px 15px;
+            border-right: 5px solid var(--secondary);
+            border-radius: 4px;
+        }
+
+        .solution-step {
+            margin-bottom: 20px;
+            padding-right: 15px;
+            border-right: 2px dashed #cbd5e1;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 1.15em;
+        }
+
+        .point {
+            background-color: #fee2e2;
+            color: var(--points-color);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 900;
+            margin-right: 10px;
+            border: 1px solid #fca5a5;
+            display: inline-block;
+        }
+
+        .hide-points .point {
+            display: none !important;
+        }
+
+        .highlight-text {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* جدول الإعراب */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: right;
+        }
+
+        th { background-color: #f8fafc; color: var(--primary); font-weight: bold; }
+        
+        .rubric-table th { text-align: center; background-color: #e2e8f0; }
+        .rubric-table td { text-align: center; }
+        .total-row { background-color: #dcfce7; font-weight: 900; font-size: 1.2em; }
+
+        @media print {
+            .tools-bar { display: none; }
+            body { background-color: white; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; border: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tools-bar">
+        <button class="btn" onclick="window.print()">🖨️ طباعة الحل</button>
+        <button class="btn btn-green" id="togglePointsBtn" onclick="togglePoints()">👁️ إخفاء/إظهار التنقيط</button>
+    </div>
+
+    <div class="container" id="examPaper">
+        <header>
+            <h1>منصة نوفل التعليمية</h1>
+            <div class="badge-top">الحل النموذجي - أدب عربي (الشعب العلمية)</div>
+            <p style="color: #64748b; font-weight: bold; margin-top: 15px;">موضوع: الشعر الحر (الالتزام)</p>
+        </header>
+
+        <h2>
+            <span>أولاً: البناء الفكري</span>
+            <span class="point">(12 نقطة)</span>
+        </h2>
+
+        <div class="solution-step">
+            <div class="step-title">1. الحدث المنتظر وملامح المستقبل: <span class="point">2.0 ن</span></div>
+            <ul>
+                <li><strong>الحدث المنتظر:</strong> زوال الاستعمار وتحقيق الاستقلال والحرية (انقشاع الضباب وعودة الأسراب المهاجرة). <span class="point">1.0 ن</span></li>
+                <li><strong>ملامح هذا المستقبل:</strong> الصمود والشموخ في وجه التحديات (سنقف في وجه الرياح شامخين)، وبزوغ فجر الحرية والأمل. <span class="point">1.0 ن</span></li>
+            </ul>
+        </div>
+
+        <div class="solution-step">
+            <div class="step-title">2. دلالة الرموز (الليل والفجر): <span class="point">2.0 ن</span></div>
+            <ul>
+                <li><strong>الليل:</strong> يرمز إلى الاستعمار، الظلم، المعاناة، والاضطهاد. <span class="point">1.0 ن</span></li>
+                <li><strong>الفجر:</strong> يرمز إلى الاستقلال، الحرية، انقشاع الظلم، والأمل. <span class="point">1.0 ن</span></li>
+            </ul>
+        </div>
+
+        <div class="solution-step">
+            <div class="step-title">3. نزعة الشاعر (التفاؤل أم التشاؤم): <span class="point">2.5 ن</span></div>
+            <p>الشاعر <strong>متفائل</strong> بحتمية الانتصار وزوال المستعمر. <span class="point">1.0 ن</span></p>
+            <p><strong>التعليل (استخراج العبارات):</strong></p>
+            <ul>
+                <li>"عادت إلى أوطاننا الأسراب" <span class="point">0.75 ن</span></li>
+                <li>"الشمس تولد من جديد" أو "الأرض تزهر من دمائنا" <span class="point">0.75 ن</span></li>
+            </ul>
+        </div>
+
+        <div class="solution-step">
+            <div class="step-title">4. الالتزام (التعريف والمؤشر): <span class="point">2.5 ن</span></div>
+            <ul>
+                <li><strong>التعريف:</strong> هو أن يسخر الأديب قلمه لخدمة قضايا أمته (السياسية أو الاجتماعية) مدافعاً عنها ومقترحاً الحلول لها، نابذاً للذاتية. <span class="point">1.5 ن</span></li>
+                <li><strong>المؤشر من النص:</strong> توظيف ضمير المتكلمين (نحن) الدال على الانتماء والمشاركة الوجدانية مثل: (أوطانـ<span class="highlight-text">نا</span>، دماء<span class="highlight-text">نا</span>، عيونـ<span class="highlight-text">نا</span>، سنقف). <span class="point">1.0 ن</span></li>
+            </ul>
+        </div>
+
+        <div class="solution-step">
+            <div class="step-title">5. نثر الأسطر الأربعة الأخيرة: <span class="point">3.0 ن</span></div>
+            <blockquote style="border-right: 4px solid var(--secondary); background: #f8fafc; padding: 15px; font-style: italic;">
+                "أيها المستعمر الظالم، مهما تماديت في طغيانك وبطشك، فإنك لن تستطيع إطفاء نور الأمل والحرية في نفوسنا، فتضحياتنا ودمائنا الزكية ستنبت حياة وعزة، وسيشرق فجر استقلالنا حتماً من جديد."
+            </blockquote>
+            <p style="font-size: 0.85em; color: gray;">(تُمنح العلامة كاملة لكل نثر أدبي سليم يحمل نفس المعنى ويخلو من الأخطاء اللغوية).</p>
+        </div>
+
+        <h2>
+            <span>ثانياً: البناء اللغوي</span>
+            <span class="point">(08 نقاط)</span>
+        </h2>
+
+        <div class="solution-step">
+            <div class="step-title">1. الحقل الدلالي: <span class="point">1.0 ن</span></div>
+            <p>تنتمي الألفاظ (الضباب، الرياح، الليل) إلى: <strong>حقل الطبيعة</strong> (باعتبار اللفظ) أو <strong>حقل المعاناة / الظلم والاستعمار</strong> (باعتبار الرمز والدلالة). <span style="color: gray;">(كلاهما يُقبل)</span>. <span class="point">1.0 ن</span></p>
+        </div>
+
+        <div class="solution-step">
+            <div class="step-title">2. الإعراب: <span class="point">3.0 ن</span></div>
+            
+            <p><strong>أ) إعراب المفردات:</strong> <span class="point">1.5 ن</span></p>
+            <table>
+                <tr>
+                    <th style="width: 20%;">الكلمة</th>
+                    <th>إعرابها</th>
+                </tr>
+                <tr>
+                    <td><strong>إِذَا</strong></td>
+                    <td>ظرف لما يستقبل من الزمان يتضمن معنى الشرط، مبني على السكون في محل نصب مفعول فيه وهو مضاف. <span class="point">0.5 ن</span></td>
+                </tr>
+                <tr>
+                    <td><strong>شامخينَ</strong></td>
+                    <td>حال منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم. <span class="point">0.5 ن</span></td>
+                </tr>
+                <tr>
+                    <td><strong>طغياناً</strong></td>
+                    <td>تمييز منصوب وعلامة نصبه الفتحة الظاهرة على آخره. <span class="point">0.5 ن</span></td>
+                </tr>
+            </table>
+
+            <p><strong>ب) إعراب الجمل:</strong> <span class="point">1.5 ن</span></p>
+            <table>
+                <tr>
+                    <th style="width: 25%;">الجملة</th>
+                    <th>محلها من الإعراب</th>
+                </tr>
+                <tr>
+                    <td><strong>(انقشع الضباب)</strong></td>
+                    <td>جملة فعلية في محل جر مضاف إليه (لأنها مسبوقة بـ "إذا"). <span class="point">0.5 ن</span></td>
+                </tr>
+                <tr>
+                    <td><strong>(ننتظر الفجر)</strong></td>
+                    <td>جملة فعلية في محل نصب حال (صاحب الحال الضمير المستتر في "نقف"). <span class="point">0.5 ن</span></td>
+                </tr>
+                <tr>
+                    <td><strong>(تولد)</strong></td>
+                    <td>جملة فعلية في محل رفع خبر للمبتدأ (الشمس). <span class="point">0.5 ن</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="solution-step">
+            <div class="step-title">3. الصورة البيانية: <span class="point">2.0 ن</span></div>
+            <ul>
+                <li><strong>نوعها:</strong> استعارة مكنية. <span class="point">0.5 ن</span></li>
+                <li><strong>شرحها:</strong> شبه الشاعر (الأرض المخضبة بالدماء) بـ (النبات/الزهر)، فحذف المشبه به (النبات) وترك قرينة تدل عليه وهي الفعل (تُزهر) على سبيل الاستعارة المكنية. <span class="point">1.0 ن</span></li>
+                <li><strong>سر بلاغتها:</strong> التشخيص والتجسيد لمعنى التضحية، وبيان أثر الدماء الزكية في صنع الحياة والحرية. <span class="point">0.5 ن</span></li>
+            </ul>
+        </div>
+
+        <div class="solution-step">
+            <div class="step-title">4. الاتساق والانسجام (الروابط): <span class="point">2.0 ن</span></div>
+            <p>من الأسطر الثلاثة الأولى:</p>
+            <ul>
+                <li><strong>حروف العطف:</strong> الواو في (وعادت). <span class="point">1.0 ن</span></li>
+                <li><strong>حروف الجر:</strong> إلى (إلى أوطاننا) أو في (في وجه). <span class="point">1.0 ن</span></li>
+                <li><span style="color: gray;">ملاحظة: يُقبل أيضاً استخراج (الضمائر) مثل المتصل "نا" في (أوطاننا).</span></li>
+            </ul>
+        </div>
+
+        <table class="rubric-table" style="margin-top: 40px;">
+            <thead>
+                <tr>
+                    <th>القسم</th>
+                    <th>رقم السؤال</th>
+                    <th>العلامة المجزأة</th>
+                    <th>مجموع القسم</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="5"><strong>البناء الفكري</strong></td>
+                    <td>1</td>
+                    <td>1.0 + 1.0</td>
+                    <td rowspan="5" style="vertical-align: middle; font-weight: bold; font-size: 1.2em;">12 نقطة</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>1.0 + 1.0</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>1.0 + 0.75 + 0.75</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>1.5 + 1.0</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>3.0</td>
+                </tr>
+                <tr>
+                    <td rowspan="4"><strong>البناء اللغوي</strong></td>
+                    <td>1</td>
+                    <td>1.0</td>
+                    <td rowspan="4" style="vertical-align: middle; font-weight: bold; font-size: 1.2em;">08 نقاط</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>المفردات (1.5) + الجمل (1.5)</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>0.5 + 1.0 + 0.5</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>1.0 + 1.0</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="3">المجموع العام للعلامة</td>
+                    <td style="color: var(--points-color);">20 / 20</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <script>
+        function togglePoints() {
+            const paper = document.getElementById('examPaper');
+            paper.classList.toggle('hide-points');
+        }
+    </script>
+
+</body>
+</html>
